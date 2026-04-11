@@ -340,6 +340,26 @@ To verify the launcher without starting long-running servers:
 npm run dev:check
 ```
 
+## Render Deployment
+
+This repo now includes [render.yaml](/C:/Users/Aayush/Downloads/BENFET_fixed/BENFET_fixed/render.yaml) for a two-service Render setup:
+- `obsidian-lens-api` for the Flask backend
+- `obsidian-lens-web` for the Next.js frontend
+
+Steps:
+```bash
+1. Push this repo to GitHub.
+2. In Render, create a new Blueprint and select this repository.
+3. Render will detect render.yaml and create both services.
+4. Wait for both deploys to finish, then open the frontend service URL.
+```
+
+Notes:
+- The frontend now proxies API requests through Next.js, so the browser stays on the same origin.
+- Render injects `BACKEND_INTERNAL_URL` so the frontend can reach the Flask service over Render's private network.
+- The backend uses `gunicorn` on Render and binds to Render's `PORT`.
+- Live packet capture and Windows firewall actions are local-machine features, so those parts will not work on Render the same way they do on Windows.
+
 ---
 
 ## Usage

@@ -8,8 +8,7 @@ import HealthScore from "./HealthScore";
 import IdentityTable from "./IdentityTable";
 import UploadZone from "./UploadZone";
 import RecordsTable from "./RecordsTable";
-
-const API = "http://127.0.0.1:5000";
+import { API_BASE_URL as API } from "../lib/api";
 
 export default function Dashboard() {
   const [health, setHealth] = useState({

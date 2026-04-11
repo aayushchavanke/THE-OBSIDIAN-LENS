@@ -1,6 +1,6 @@
 "use client";
 
-const API = "http://127.0.0.1:5000";
+import { API_BASE_URL as API } from "../lib/api";
 
 export default function IdentityTable({ identities = [], type = "white", onAction }) {
   const isBlack = type === "black";

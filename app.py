@@ -17,7 +17,7 @@ from flask import Flask, request, jsonify, send_file
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import config
-from config import (UPLOAD_FOLDER, MODELS_FOLDER, REPORTS_FOLDER,
+from config import (BASE_DIR, UPLOAD_FOLDER, MODELS_FOLDER, REPORTS_FOLDER,
                      ANALYSIS_FOLDER, ALLOWED_EXTENSIONS)
 
 app = Flask(__name__)
@@ -1084,7 +1084,8 @@ if __name__ == '__main__':
     print("\n" + "=" * 60)
     print("   THE OBSIDIAN LENS — Network Forensic Tool")
     print("   78-Parameter Behavioral Analysis | Identity Tracking")
-    print("   Server running at http://localhost:5000")
+    port = int(os.environ.get("PORT", 5000))
+    print(f"   Server running at http://localhost:{port}")
     print("=" * 60 + "\n")
     auto_initialize_system()
-    app.run(debug=False, host='0.0.0.0', port=5000)
+    app.run(debug=False, host='0.0.0.0', port=port)

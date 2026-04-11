@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-
-const API = "http://localhost:5000";
+import { API_BASE_URL as API } from "../../../lib/api";
 
 export default function AnalysisPage({ params }) {
   const [data, setData] = useState(null);

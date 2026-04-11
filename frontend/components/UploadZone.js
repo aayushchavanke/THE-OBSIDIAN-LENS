@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-const API = "http://127.0.0.1:5000";
+import { API_BASE_URL as API } from "../lib/api";
+
 export default function UploadZone({ onUploaded }) {
   const inputRef = useRef(null);
   const uploadingRef = useRef(false);
