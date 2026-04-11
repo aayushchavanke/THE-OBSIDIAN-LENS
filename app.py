@@ -21,7 +21,11 @@ from config import (BASE_DIR, UPLOAD_FOLDER, MODELS_FOLDER, REPORTS_FOLDER,
                      ANALYSIS_FOLDER, ALLOWED_EXTENSIONS)
 
 app = Flask(__name__)
+@app.route("/")
+def home():
+    return "🚀 Obsidian Lens Backend is LIVE"
 app.config['MAX_CONTENT_LENGTH'] = config.MAX_CONTENT_LENGTH
+
 
 
 # ─── CORS ────────────────────────────────────────────────────────────────
