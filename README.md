@@ -329,6 +329,17 @@ npm run dev
 
 Open: **http://localhost:3000**
 
+### Run Both Together
+From the project root, you can now start the backend and frontend with one command:
+```bash
+npm run dev
+```
+
+To verify the launcher without starting long-running servers:
+```bash
+npm run dev:check
+```
+
 ---
 
 ## Usage

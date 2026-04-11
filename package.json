@@ -1,0 +1,8 @@
+{
+  "name": "the-obsidian-lens",
+  "private": true,
+  "scripts": {
+    "dev": "powershell -ExecutionPolicy Bypass -File .\\scripts\\dev.ps1",
+    "dev:check": "powershell -ExecutionPolicy Bypass -File .\\scripts\\dev.ps1 -DryRun"
+  }
+}
