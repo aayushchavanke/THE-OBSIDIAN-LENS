@@ -104,9 +104,11 @@ def _valid_analysis_id(analysis_id):
 
 # ─── BASIC ROOT ROUTE (ADD THIS) ─────────────────────────────────────────
 
+from flask import render_template
+
 @app.route("/")
 def home():
-    return "🚀 Obsidian Lens Backend is LIVE"
+    return render_template("index.html")
 
 # ═════════════════════════════════════════════════════════════════════════
 #  API: PCAP UPLOAD
