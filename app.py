@@ -21,9 +21,6 @@ from config import (BASE_DIR, UPLOAD_FOLDER, MODELS_FOLDER, REPORTS_FOLDER,
                      ANALYSIS_FOLDER, ALLOWED_EXTENSIONS)
 
 app = Flask(__name__)
-@app.route("/")
-def home():
-    return "🚀 Obsidian Lens Backend is LIVE"
 app.config['MAX_CONTENT_LENGTH'] = config.MAX_CONTENT_LENGTH
 
 
@@ -104,6 +101,12 @@ def _valid_analysis_id(analysis_id):
     import re
     return bool(re.match(r'^[a-f0-9]{6,16}$', analysis_id))
 
+
+# ─── BASIC ROOT ROUTE (ADD THIS) ─────────────────────────────────────────
+
+@app.route("/")
+def home():
+    return "🚀 Obsidian Lens Backend is LIVE"
 
 # ═════════════════════════════════════════════════════════════════════════
 #  API: PCAP UPLOAD
